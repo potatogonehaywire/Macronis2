@@ -18,15 +18,19 @@ public class calmness_bar : MonoBehaviour
         if (calmLevel > 0){
             calmLevel -= 2 * Time.deltaTime;
             transform.localScale = new Vector3 (calmLevel/maxCalmLevel, 1, 1);
-        }else{
+        }
+        else{
             calmLevel = maxCalmLevel/2;
         }
 
-        if (Input.GetKeyDown(KeyCode.W)){
-            calmLevel += 5;
+
+    }
+
+    public void AddCalm(float calmGained){
+        calmLevel += calmGained;
             if (calmLevel > maxCalmLevel){
                 calmLevel = maxCalmLevel;
             };
-        }
     }
+
 }
