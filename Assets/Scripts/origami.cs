@@ -2,11 +2,17 @@ using UnityEngine;
 
 public class origami : MonoBehaviour
 {
+    private enum Dir { None, Up, Down, Left, Right }
+
     [SerializeField] private Material[] stepMats;
     [SerializeField] private calmness_bar calmBar;
     [SerializeField] private GameObject Arrow;
 
-    private string[] stepKeys = {"s","w", "d", "a", "d", "s", "a", "w", "d", "s", "a", "d", "w", "w", "a", "d"};
+    private Dir[] stepKeys =
+    {
+        Dir.Down,Dir.Up, Dir.Right, Dir.Left, Dir.Right, Dir.Down, Dir.Left, Dir.Up, Dir.Right,
+        Dir.Down, Dir.Left, Dir.Right, Dir.Up, Dir.Up, Dir.Left, Dir.Right
+    };
     private int step;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -18,26 +24,31 @@ public class origami : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (step >= stepKeys.Length) return;
 
-        if (Input.GetKeyDown(stepKeys[step])){
+        Dir pressed = GetPressedDirection();
+
+        if (pressed == Dir.None) return;
+
+        if (pressed == stepKeys[step]){
             if (step == 0){
                 calmBar.AddCalm(10);
             }
             GetComponent<Renderer>().material = stepMats[step];
     
-            step += 1;
+            step++;
             if (step >= 16){
                 step = 0;
                 }
 
             switch (stepKeys[step]){
-                case "w":
+                case Dir.Up:
                     Arrow.transform.rotation = Quaternion.Euler (0, 0, 0);
                     break;
-                case "a":
+                case Dir.Left:
                     Arrow.transform.rotation = Quaternion.Euler (0, 0, 90);
                      break;
-                case "s":
+                case Dir.Down:
                     Arrow.transform.rotation = Quaternion.Euler (0, 0, 180);
                      break;
                 default:
@@ -46,6 +57,15 @@ public class origami : MonoBehaviour
             }
         }
 
+    }
+
+    private Dir GetPressedDirection()
+    {
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)) return Dir.Up;
+        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) return Dir.Down;
+        if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) return Dir.Left;
+        if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) return Dir.Right;
+        return Dir.None;
     }
 
 }

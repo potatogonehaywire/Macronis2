@@ -6,7 +6,8 @@ public class register_speech : MonoBehaviour
 {
     private Text dialogueText;
 
-    private string[] dialogue = {"What would you like to order?", "Dine in or Takeout?", "How would you like to pay?"};
+    private string[] dialogue = {"Hi, how are you?", "What would you like to order?", 
+    "Would you like to make that a combo?", "Dine in or Takeout?", "How would you like to pay?"};
 
     private float charactersPerSecond = 50;
 

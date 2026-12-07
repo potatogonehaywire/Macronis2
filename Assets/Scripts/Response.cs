@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 public class Response : MonoBehaviour
@@ -18,6 +18,16 @@ public class Response : MonoBehaviour
         );
 
         transform.position = canvas.transform.TransformPoint(position);
+    }
+
+    public void EndDragHandler(BaseEventData data)
+    {
+        PointerEventData pointerData = (PointerEventData)data;
+
+        if (transform.position.x > 770 && transform.position.x < 1210 && transform.position.y > 762){
+            transform.parent.parent.GetComponent<MainScene>().AddPhrase(GetComponentInChildren<Text>().text);
+            gameObject.SetActive(false);
+        }
     }
     //     [SerializeField] private Canvas canvas;
 
@@ -41,6 +51,5 @@ public class Response : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
     }
 }
