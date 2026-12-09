@@ -72,6 +72,25 @@ public class ResponseManager : MonoBehaviour
                 GameObject newPhrase = Instantiate(largeRes,spawnPos,Quaternion.identity, transform);
                 newPhrase.GetComponentInChildren<Text>().text = requiredTexts[phase][i];
             }
+
+            if (Random.Range(0, 10) >= 7)
+            {
+                Vector2 fillerPos = new Vector2(Random.Range(xMin,xMax), Random.Range(yMin,yMax));
+                string fillerText = extraText[Random.Range(0, extraText.Length)];
+            if (fillerText.Length < 3) {
+                GameObject newPhrase = Instantiate(smallRes,fillerPos,Quaternion.identity, transform);
+                newPhrase.GetComponentInChildren<Text>().text = fillerText;
+            }
+            else if (fillerText.Length < 5){
+                GameObject newPhrase = Instantiate(mediumRes,fillerPos,Quaternion.identity, transform);
+                newPhrase.GetComponentInChildren<Text>().text = fillerText;
+            }
+            else
+            {
+                GameObject newPhrase = Instantiate(largeRes,fillerPos,Quaternion.identity, transform);
+                newPhrase.GetComponentInChildren<Text>().text = fillerText;
+            }
+            }
         }
 
     }
@@ -87,7 +106,7 @@ public class ResponseManager : MonoBehaviour
         }
         else
         {
-                
+
         }
         
     }
