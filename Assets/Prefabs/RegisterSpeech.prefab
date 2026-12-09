@@ -27,15 +27,15 @@ RectTransform:
   m_GameObject: {fileID: 2797021296691613705}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1284937, y: 0.21283665, z: 0.21283665}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1746175241170896056}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -5.7822266, y: -7.4492645}
-  m_SizeDelta: {x: 416.2614, y: 250.979}
+  m_AnchoredPosition: {x: -7.4, y: -4.9934}
+  m_SizeDelta: {x: 120.96848, y: 101.9157}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1899186264008329538
 CanvasRenderer:
@@ -67,16 +67,16 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 0f25465a48fd7f34e92a5cab08dfe999, type: 3}
-    m_FontSize: 70
+    m_FontSize: 22
     m_FontStyle: 1
     m_BestFit: 0
-    m_MinSize: 5
+    m_MinSize: 0
     m_MaxSize: 70
-    m_Alignment: 0
+    m_Alignment: 1
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: WHAT WOULD YOU LIKE TO ORDER?
 --- !u!1 &4536772228583505790
@@ -107,7 +107,7 @@ RectTransform:
   m_GameObject: {fileID: 4536772228583505790}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 7.7824826, y: 4.6984386, z: 4.6984386}
+  m_LocalScale: {x: 8.277448, y: 4.997259, z: 4.997259}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6759468616359657504}

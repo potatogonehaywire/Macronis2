@@ -49,7 +49,6 @@ public class register_speech : MonoBehaviour
     void Start()
     {
         dialogueText = GetComponentInChildren<Text>();
-        NextLine(0);
     }
 
     // Update is called once per frame
@@ -58,7 +57,7 @@ public class register_speech : MonoBehaviour
         
     }
 
-    void NextLine(int n)
+    public void NextLine(int n)
     {
         StartCoroutine(TypeText(dialogue[n]));
     }

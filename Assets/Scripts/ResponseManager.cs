@@ -1,12 +1,17 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class ResponseManager : MonoBehaviour
 {
     [SerializeField] private GameObject smallRes;
     [SerializeField] private GameObject mediumRes;
     [SerializeField] private GameObject largeRes;
+    [SerializeField] private GameObject timer;
+    [SerializeField] private GameObject register;
+    [SerializeField] private GameObject failScreen;
+    [SerializeField] private GameObject paperCrane;
     private Text responseText;
 
     private int xMax = 1436;
@@ -29,12 +34,14 @@ public class ResponseManager : MonoBehaviour
 
     private string spokenSentence;
     private string[] requiredSentences = {"I'm good", "I would like to have a macaroni burger", "Yes with cola", "Dine in", "Debit Card"};
+    
     public int phase = 0;
+    private int phraseCounter = 0;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        SetupPhrases();
+        ChangePhase();
         
     }
 
@@ -45,12 +52,17 @@ public class ResponseManager : MonoBehaviour
     }
 
     public void AddPhrase(string phrase){
+
         spokenSentence += phrase;
-        Debug.Log(spokenSentence);
+        phraseCounter++;
         if (spokenSentence == requiredSentences[phase]){
             phase ++;
-            spokenSentence = null;
             ChangePhase();
+        }
+        
+        if (phraseCounter >= requiredTexts[phase].Length)
+        {
+            failScreen.SetActive(true);
         }
     }
 
@@ -96,18 +108,33 @@ public class ResponseManager : MonoBehaviour
     }
 
     void ChangePhase(){
-        if (phase <= 4)
+        spokenSentence = null;
+        phraseCounter = 0;
+        paperCrane.GetComponent<origami>().StartFolding();
+        if (phase < 4)
         {
             foreach (Transform child in transform)
             {
             Destroy(child.gameObject);
             }
             SetupPhrases();
+            timer.GetComponent<timer>().ChangeLimit(phase);
+            register.GetComponent<register_speech>().NextLine(phase);
         }
         else
         {
-
+            SceneManager.LoadScene("WinScreen");
         }
         
+    }
+
+    public void Restart()
+    {
+        if (phase > 0)
+        {
+            phase--;
+        }
+
+        ChangePhase();
     }
 }

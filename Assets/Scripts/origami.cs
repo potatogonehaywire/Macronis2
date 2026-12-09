@@ -18,7 +18,7 @@ public class origami : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        step = 1;
+        
     }
 
     // Update is called once per frame
@@ -66,6 +66,13 @@ public class origami : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) return Dir.Left;
         if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) return Dir.Right;
         return Dir.None;
+    }
+
+    public void StartFolding()
+    {
+        GetComponent<Renderer>().material = stepMats[0];
+        step = 1;
+        Arrow.transform.rotation = Quaternion.Euler (0, 0, 0);
     }
 
 }
