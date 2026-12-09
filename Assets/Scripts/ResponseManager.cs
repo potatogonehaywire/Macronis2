@@ -1,0 +1,94 @@
+using UnityEngine;
+using System.Collections.Generic;
+using UnityEngine.UI;
+
+public class ResponseManager : MonoBehaviour
+{
+    [SerializeField] private GameObject smallRes;
+    [SerializeField] private GameObject mediumRes;
+    [SerializeField] private GameObject largeRes;
+    private Text responseText;
+
+    private int xMax = 1436;
+    private int xMin = 772;
+    private int yMax = 714;
+    private int yMin = 185;
+    
+    List<string[]> requiredTexts = new List<string[]>
+    {
+    new string[] {"I'm ", "good"},
+    new string[]  {"I ", "would ", "like ", "to", " have" ," a", " macaroni" ," burger"},
+    new string[] {"Yes",  " with", " cola"},
+    new string[] {"Di" , "ne ",  "i", "n"},
+    new string[] {"D", "e", "b", "it " , "C", "a", "r", "d"}
+    };
+
+
+    private string[] extraText = {"uhhh", "WHat?", "don't", "remember", "anything", "hate", "this", "lalala", "erm", "uh", "potato", "cats", "study", 
+    "looking", "at", "me", "AHHHHHH", "crane", "up", "down", "left", "right", "staring", "scared", "cry", "chicken", "fries", "juice", "cash", "m", "f"};
+
+    private string spokenSentence;
+    private string[] requiredSentences = {"I'm good", "I would like to have a macaroni burger", "Yes with cola", "Dine in", "Debit Card"};
+    public int phase = 0;
+    
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        SetupPhrases();
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void AddPhrase(string phrase){
+        spokenSentence += phrase;
+        Debug.Log(spokenSentence);
+        if (spokenSentence == requiredSentences[phase]){
+            phase ++;
+            spokenSentence = null;
+            ChangePhase();
+        }
+    }
+
+    void SetupPhrases(){
+        
+        for (int i = 0; i < requiredTexts[phase].Length ; i++)
+        {
+            Vector2 spawnPos = new Vector2(Random.Range(xMin,xMax), Random.Range(yMin,yMax));
+            if (requiredTexts[phase][i].Length < 3) {
+                GameObject newPhrase = Instantiate(smallRes,spawnPos,Quaternion.identity, transform);
+                newPhrase.GetComponentInChildren<Text>().text = requiredTexts[phase][i];
+            }
+            else if (requiredTexts[phase][i].Length < 5){
+                GameObject newPhrase = Instantiate(mediumRes,spawnPos,Quaternion.identity, transform);
+                newPhrase.GetComponentInChildren<Text>().text = requiredTexts[phase][i];
+            }
+            else
+            {
+                GameObject newPhrase = Instantiate(largeRes,spawnPos,Quaternion.identity, transform);
+                newPhrase.GetComponentInChildren<Text>().text = requiredTexts[phase][i];
+            }
+        }
+
+    }
+
+    void ChangePhase(){
+        if (phase <= 4)
+        {
+            foreach (Transform child in transform)
+            {
+            Destroy(child.gameObject);
+            }
+            SetupPhrases();
+        }
+        else
+        {
+                
+        }
+        
+    }
+}

@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 
 public class Response : MonoBehaviour
 {
-    [SerializeField] private Canvas canvas;
+    private Canvas canvas;
 
     public void DragHandler(BaseEventData data)
     {
@@ -24,8 +24,10 @@ public class Response : MonoBehaviour
     {
         PointerEventData pointerData = (PointerEventData)data;
 
+        Debug.Log(transform.position);
+
         if (transform.position.x > 770 && transform.position.x < 1210 && transform.position.y > 762){
-            transform.parent.parent.GetComponent<MainScene>().AddPhrase(GetComponentInChildren<Text>().text);
+            transform.parent.GetComponent<ResponseManager>().AddPhrase(GetComponentInChildren<Text>().text);
             gameObject.SetActive(false);
         }
     }
@@ -43,9 +45,9 @@ public class Response : MonoBehaviour
     //     transform.position = canvas.transform.TransformPoint(position);
     // }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        
+        canvas = GetComponentInParent<Canvas>();
     }
 
     // Update is called once per frame
