@@ -5,27 +5,34 @@ public class calmness_bar : MonoBehaviour
 {
     [SerializeField] private GameObject panic1;
     [SerializeField] private GameObject panic2;
+    [SerializeField] private GameObject failScreen;
     private float calmLevel;
-    private float maxCalmLevel;
+    private float maxCalmLevel = 50;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        maxCalmLevel = 50;
-        calmLevel = maxCalmLevel / 2;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (calmLevel > 0){
-            calmLevel -= 1 * Time.deltaTime;
-            transform.localScale = new Vector3 (calmLevel/maxCalmLevel, 1, 1);
+        if (failScreen.activeInHierarchy == false)
+        {
+            if (calmLevel > 0){
+                calmLevel -= 4 * Time.deltaTime;
+                transform.localScale = new Vector3 (calmLevel/maxCalmLevel, 1, 1);
+            }
+
+            panic1.GetComponent<RawImage>().color = new Color(0,0,0,Mathf.Min((maxCalmLevel - calmLevel) / maxCalmLevel, 1f));
+            panic2.GetComponent<Image>().color = new Color(0,0,0,Mathf.Min((maxCalmLevel - calmLevel) /maxCalmLevel, 1f));
+
         }
-
-        panic1.GetComponent<RawImage>().color = new Color(0,0,0,Mathf.Min((maxCalmLevel - calmLevel) / maxCalmLevel, 1f));
-        panic2.GetComponent<Image>().color = new Color(0,0,0,Mathf.Min((maxCalmLevel - calmLevel) /maxCalmLevel, 1f));
-
+        else
+        {
+            panic1.GetComponent<RawImage>().color = new Color(0,0,0,0.8f);
+        }
+        
     }
 
     public void AddCalm(float calmGained){
@@ -33,6 +40,17 @@ public class calmness_bar : MonoBehaviour
             if (calmLevel > maxCalmLevel){
                 calmLevel = maxCalmLevel;
             };
+    }
+
+    public void StartCalm(int phase)
+    {
+        if (phase == 0){
+            calmLevel = maxCalmLevel * 2 / 3;
+        }
+        else
+        {
+            AddCalm(15);
+        }
     }
 
 }

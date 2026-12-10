@@ -9,7 +9,7 @@ public class register_speech : MonoBehaviour
     private string[] dialogue = {"Hi, how are you?", "What would you like to order?", 
     "Would you like to make that a combo?", "Dine in or Takeout?", "How would you like to pay?"};
 
-    private float charactersPerSecond = 50;
+    private float charactersPerSecond = 30;
 
     IEnumerator TypeText(string line)
     {

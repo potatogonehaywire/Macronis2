@@ -6,7 +6,7 @@ public class timer : MonoBehaviour
     public float timeLeft;
     public float maxTimeLeft;
 
-    private float[] timeLimit = {10, 15, 10, 20, 15};
+    private float[] timeLimit = {20, 40, 15, 30, 30};
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

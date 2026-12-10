@@ -12,6 +12,8 @@ public class ResponseManager : MonoBehaviour
     [SerializeField] private GameObject register;
     [SerializeField] private GameObject failScreen;
     [SerializeField] private GameObject paperCrane;
+    [SerializeField] private GameObject calmBar;
+
     private Text responseText;
 
     private int xMax = 1436;
@@ -85,10 +87,13 @@ public class ResponseManager : MonoBehaviour
                 newPhrase.GetComponentInChildren<Text>().text = requiredTexts[phase][i];
             }
 
-            if (Random.Range(0, 10) >= 7)
-            {
-                Vector2 fillerPos = new Vector2(Random.Range(xMin,xMax), Random.Range(yMin,yMax));
-                string fillerText = extraText[Random.Range(0, extraText.Length)];
+        }
+
+        for (int i = 0; i < (Random.Range(Mathf.Max(0, phase - 2), phase + 3)); i++)
+        {
+
+            Vector2 fillerPos = new Vector2(Random.Range(xMin,xMax), Random.Range(yMin,yMax));
+            string fillerText = extraText[Random.Range(0, extraText.Length)];
             if (fillerText.Length < 3) {
                 GameObject newPhrase = Instantiate(smallRes,fillerPos,Quaternion.identity, transform);
                 newPhrase.GetComponentInChildren<Text>().text = fillerText;
@@ -102,7 +107,7 @@ public class ResponseManager : MonoBehaviour
                 GameObject newPhrase = Instantiate(largeRes,fillerPos,Quaternion.identity, transform);
                 newPhrase.GetComponentInChildren<Text>().text = fillerText;
             }
-            }
+            
         }
 
     }
@@ -110,6 +115,7 @@ public class ResponseManager : MonoBehaviour
     void ChangePhase(){
         spokenSentence = null;
         phraseCounter = 0;
+        calmBar.GetComponent<calmness_bar>().StartCalm(phase);
         paperCrane.GetComponent<origami>().StartFolding();
         if (phase < 4)
         {

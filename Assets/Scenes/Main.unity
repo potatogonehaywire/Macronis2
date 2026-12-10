@@ -665,7 +665,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7689950443398475493, guid: 4f76c55d49c6b3944be366f2c7b126f0, type: 3}
   m_PrefabInstance: {fileID: 4058074884473847114}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 4058074884473847115}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6127488fe7631e14b8aba264263358ab, type: 3}
@@ -1945,6 +1945,10 @@ PrefabInstance:
       propertyPath: panic2
       value: 
       objectReference: {fileID: 889606107}
+    - target: {fileID: 7689950443398475493, guid: 4f76c55d49c6b3944be366f2c7b126f0, type: 3}
+      propertyPath: failScreen
+      value: 
+      objectReference: {fileID: 2066428247}
     - target: {fileID: 7918327404146210177, guid: 4f76c55d49c6b3944be366f2c7b126f0, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
@@ -2025,6 +2029,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4058074884473847116}
   m_SourcePrefab: {fileID: 100100000, guid: 4f76c55d49c6b3944be366f2c7b126f0, type: 3}
+--- !u!1 &4058074884473847115 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5231946360706017245, guid: 4f76c55d49c6b3944be366f2c7b126f0, type: 3}
+  m_PrefabInstance: {fileID: 4058074884473847114}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4058074884473847116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2044,6 +2053,7 @@ MonoBehaviour:
   register: {fileID: 1642464842}
   failScreen: {fileID: 2066428247}
   paperCrane: {fileID: 58113398}
+  calmBar: {fileID: 4058074884473847115}
   phase: 0
 --- !u!1001 &6467976242384571718
 PrefabInstance:

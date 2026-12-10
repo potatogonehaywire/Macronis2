@@ -34,6 +34,10 @@ public class origami : MonoBehaviour
             if (step == 0){
                 calmBar.AddCalm(10);
             }
+            else
+            {
+                calmBar.AddCalm(2);
+            }
             GetComponent<Renderer>().material = stepMats[step];
     
             step++;
