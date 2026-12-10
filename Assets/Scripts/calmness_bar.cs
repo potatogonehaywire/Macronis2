@@ -38,6 +38,7 @@ public class calmness_bar : MonoBehaviour
             if (!SceneData.lowVision)
             {
                 panic1.GetComponent<RawImage>().color = new Color(0,0,0,0.6f);
+                panic2.GetComponent<Image>().color = new Color(0,0,0,0);
             }
             
         }
