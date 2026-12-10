@@ -16,18 +16,18 @@ public class ResponseManager : MonoBehaviour
 
     private Text responseText;
 
-    private int xMax = 1436;
+    private int xMax = 1680;
     private int xMin = 772;
     private int yMax = 714;
-    private int yMin = 185;
+    private int yMin = 60;
     
     List<string[]> requiredTexts = new List<string[]>
     {
-    new string[] {"I'm ", "good"},
-    new string[]  {"I ", "would ", "like ", "to", " have" ," a", " macaroni" ," burger"},
-    new string[] {"Yes",  " with", " cola"},
-    new string[] {"Di" , "ne ",  "i", "n"},
-    new string[] {"D", "e", "b", "it " , "C", "a", "r", "d"}
+    new string[] {"I'm ", "good."},
+    new string[]  {"I ", "would ", "like ", "to", " have" ," a", " macaroni" ," burger."},
+    new string[] {"Yes,",  " with", " cola."},
+    new string[] {"Di" , "ne ",  "i", "n."},
+    new string[] {"D", "e", "b", "it " , "C", "a", "r", "d."}
     };
 
 
@@ -35,7 +35,7 @@ public class ResponseManager : MonoBehaviour
     "looking", "at", "me", "AHHHHHH", "crane", "up", "down", "left", "right", "staring", "scared", "cry", "chicken", "fries", "juice", "cash", "m", "f"};
 
     private string spokenSentence;
-    private string[] requiredSentences = {"I'm good", "I would like to have a macaroni burger", "Yes with cola", "Dine in", "Debit Card"};
+    private string[] requiredSentences = {"I'm good.", "I would like to have a macaroni burger.", "Yes, with cola.", "Dine in.", "Debit Card."};
     
     public int phase = 0;
     private int phraseCounter = 0;
@@ -56,16 +56,23 @@ public class ResponseManager : MonoBehaviour
     public void AddPhrase(string phrase){
 
         spokenSentence += phrase;
-        phraseCounter++;
+        
+
         if (spokenSentence == requiredSentences[phase]){
-            phase ++;
+            phase++;
             ChangePhase();
         }
-        
+        else
+        {
+            phraseCounter++;
+
         if (phraseCounter >= requiredTexts[phase].Length)
         {
             failScreen.SetActive(true);
         }
+        }
+
+        
     }
 
     void SetupPhrases(){
@@ -89,36 +96,42 @@ public class ResponseManager : MonoBehaviour
 
         }
 
-        for (int i = 0; i < (Random.Range(Mathf.Max(0, phase - 2), phase + 3)); i++)
+        if (!SceneData.lowVision)
         {
-
-            Vector2 fillerPos = new Vector2(Random.Range(xMin,xMax), Random.Range(yMin,yMax));
-            string fillerText = extraText[Random.Range(0, extraText.Length)];
-            if (fillerText.Length < 3) {
-                GameObject newPhrase = Instantiate(smallRes,fillerPos,Quaternion.identity, transform);
-                newPhrase.GetComponentInChildren<Text>().text = fillerText;
-            }
-            else if (fillerText.Length < 5){
-                GameObject newPhrase = Instantiate(mediumRes,fillerPos,Quaternion.identity, transform);
-                newPhrase.GetComponentInChildren<Text>().text = fillerText;
-            }
-            else
+            for (int i = 0; i < (Random.Range(Mathf.Max(0, phase - 2), phase + 3)); i++)
             {
-                GameObject newPhrase = Instantiate(largeRes,fillerPos,Quaternion.identity, transform);
-                newPhrase.GetComponentInChildren<Text>().text = fillerText;
+
+                Vector2 fillerPos = new Vector2(Random.Range(xMin,xMax), Random.Range(yMin,yMax));
+                string fillerText = extraText[Random.Range(0, extraText.Length)];
+                if (fillerText.Length < 3) {
+                    GameObject newPhrase = Instantiate(smallRes,fillerPos,Quaternion.identity, transform);
+                    newPhrase.GetComponentInChildren<Text>().text = fillerText;
+                }
+                else if (fillerText.Length <= 5){
+                    GameObject newPhrase = Instantiate(mediumRes,fillerPos,Quaternion.identity, transform);
+                    newPhrase.GetComponentInChildren<Text>().text = fillerText;
+                }
+                else
+                {
+                    GameObject newPhrase = Instantiate(largeRes,fillerPos,Quaternion.identity, transform);
+                    newPhrase.GetComponentInChildren<Text>().text = fillerText;
+                }
+                
             }
-            
         }
+
 
     }
 
     void ChangePhase(){
-        spokenSentence = null;
-        phraseCounter = 0;
-        calmBar.GetComponent<calmness_bar>().StartCalm(phase);
-        paperCrane.GetComponent<origami>().StartFolding();
-        if (phase < 4)
+        
+        if (phase <= 4)
         {
+            spokenSentence = null;
+            phraseCounter = 0;
+            calmBar.GetComponent<calmness_bar>().StartCalm(phase);
+            paperCrane.GetComponent<origami>().StartFolding();
+            
             foreach (Transform child in transform)
             {
             Destroy(child.gameObject);

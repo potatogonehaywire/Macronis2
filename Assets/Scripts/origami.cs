@@ -32,11 +32,11 @@ public class origami : MonoBehaviour
 
         if (pressed == stepKeys[step]){
             if (step == 0){
-                calmBar.AddCalm(10);
+                calmBar.AddCalm(12);
             }
             else
             {
-                calmBar.AddCalm(2);
+                calmBar.AddCalm(4);
             }
             GetComponent<Renderer>().material = stepMats[step];
     

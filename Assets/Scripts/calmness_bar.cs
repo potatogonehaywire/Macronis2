@@ -20,17 +20,26 @@ public class calmness_bar : MonoBehaviour
         if (failScreen.activeInHierarchy == false)
         {
             if (calmLevel > 0){
-                calmLevel -= 4 * Time.deltaTime;
+                calmLevel -= 3 * Time.deltaTime;
                 transform.localScale = new Vector3 (calmLevel/maxCalmLevel, 1, 1);
             }
 
-            panic1.GetComponent<RawImage>().color = new Color(0,0,0,Mathf.Min((maxCalmLevel - calmLevel) / maxCalmLevel, 1f));
-            panic2.GetComponent<Image>().color = new Color(0,0,0,Mathf.Min((maxCalmLevel - calmLevel) /maxCalmLevel, 1f));
+            if (!SceneData.lowVision)
+            {
+                panic1.GetComponent<RawImage>().color = new Color(0,0,0,Mathf.Min((maxCalmLevel - calmLevel) / maxCalmLevel, 1f));
+                panic2.GetComponent<Image>().color = new Color(0,0,0,Mathf.Min((maxCalmLevel - calmLevel) /maxCalmLevel, 1f));
+            }
+
+            
 
         }
         else
         {
-            panic1.GetComponent<RawImage>().color = new Color(0,0,0,0.8f);
+            if (!SceneData.lowVision)
+            {
+                panic1.GetComponent<RawImage>().color = new Color(0,0,0,0.6f);
+            }
+            
         }
         
     }

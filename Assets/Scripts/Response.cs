@@ -48,6 +48,16 @@ public class Response : MonoBehaviour
     void Awake()
     {
         canvas = GetComponentInParent<Canvas>();
+        if (SceneData.lowVision)
+        {
+            GetComponent<RectTransform>().localScale = new Vector3(1f, 1f, 1f);
+        }
+        else
+        {
+            GetComponent<RectTransform>().localScale = new Vector3(0.7f, 0.7f, 0.7f);
+        }
+        
+        
     }
 
     // Update is called once per frame
