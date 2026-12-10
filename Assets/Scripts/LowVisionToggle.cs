@@ -7,7 +7,14 @@ public class LowVisionToggle : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        if (SceneData.lowVision)
+        {
+            GetComponent<Text>().text = "Turn off Low Vision Mode";
+        }
+        else
+        {
+            GetComponent<Text>().text = "Turn on Low Vision Mode";
+        }
     }
 
     // Update is called once per frame
