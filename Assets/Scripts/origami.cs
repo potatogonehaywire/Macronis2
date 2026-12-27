@@ -47,16 +47,16 @@ public class origami : MonoBehaviour
 
             switch (stepKeys[step]){
                 case Dir.Up:
-                    Arrow.transform.rotation = Quaternion.Euler (0, 0, 0);
+                    Arrow.transform.localRotation = Quaternion.Euler (0, 0, 0);
                     break;
                 case Dir.Left:
-                    Arrow.transform.rotation = Quaternion.Euler (0, 0, 90);
+                    Arrow.transform.localRotation = Quaternion.Euler (0, 270, 0);
                      break;
                 case Dir.Down:
-                    Arrow.transform.rotation = Quaternion.Euler (0, 0, 180);
+                    Arrow.transform.localRotation = Quaternion.Euler (0, 180, 0);
                      break;
                 default:
-                    Arrow.transform.rotation = Quaternion.Euler (0, 0, 270);
+                    Arrow.transform.localRotation = Quaternion.Euler (0, 90, 0);
                      break;
             }
         }
@@ -76,7 +76,7 @@ public class origami : MonoBehaviour
     {
         GetComponent<Renderer>().material = stepMats[0];
         step = 1;
-        Arrow.transform.rotation = Quaternion.Euler (0, 0, 0);
+        Arrow.transform.localRotation = Quaternion.Euler (0, 0, 0);
     }
 
 }

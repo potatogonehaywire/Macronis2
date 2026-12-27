@@ -1,10 +1,11 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
+using TMPro;
 
 public class register_speech : MonoBehaviour
 {
-    private Text dialogueText;
+    private TextMeshPro dialogueText;
 
     private string[] dialogue = {"Hi, how are you?", "What would you like to order?", 
     "Would you like to make that a combo?", "Dine in or Takeout?", "How would you like to pay?"};
@@ -48,21 +49,21 @@ public class register_speech : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        dialogueText = GetComponentInChildren<Text>();
+        dialogueText = GetComponentInChildren<TextMeshPro>().text;
 
         if (SceneData.lowVision)
         {
             //GetComponent<RectTransform>().localPosition = new Vector2(-567, 259);
-            GetComponent<RectTransform>().sizeDelta = new Vector2(150, 100);
-            GetComponent<RectTransform>().localScale = new Vector3(5, 5, 1);
+            // GetComponent<RectTransform>().sizeDelta = new Vector2(150, 100);
+            // GetComponent<RectTransform>().localScale = new Vector3(5, 5, 1);
             dialogueText.fontSize = 30;
             dialogueText.GetComponent<RectTransform>().sizeDelta = new Vector2(197, 115);
             dialogueText.GetComponent<RectTransform>().localPosition = new Vector2(-10.2f, -5.1f);
         }
         else
         {
-            GetComponent<RectTransform>().sizeDelta = new Vector2(90, 90);
-            GetComponent<RectTransform>().localScale = new Vector3(8, 5, 1);
+            // GetComponent<RectTransform>().sizeDelta = new Vector2(90, 90);
+            // GetComponent<RectTransform>().localScale = new Vector3(8, 5, 1);
             dialogueText.fontSize = 22;
             dialogueText.GetComponent<RectTransform>().sizeDelta = new Vector2(120, 100);
             dialogueText.GetComponent<RectTransform>().localPosition = new Vector2(-7.4f, -5f);
