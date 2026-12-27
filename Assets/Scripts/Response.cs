@@ -26,7 +26,7 @@ public class Response : MonoBehaviour
 
         Debug.Log(transform.position);
 
-        if (transform.position.x > 770 && transform.position.x < 1210 && transform.position.y > 762){
+        if (transform.GetComponentInParent<ResponseManager>().hoverRegister){
             transform.parent.GetComponent<ResponseManager>().AddPhrase(GetComponentInChildren<Text>().text);
             gameObject.SetActive(false);
         }

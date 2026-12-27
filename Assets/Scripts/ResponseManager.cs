@@ -39,6 +39,7 @@ public class ResponseManager : MonoBehaviour
     
     public int phase = 0;
     private int phraseCounter = 0;
+    public bool hoverRegister = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
