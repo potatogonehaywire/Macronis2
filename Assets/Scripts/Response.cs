@@ -5,9 +5,16 @@ using UnityEngine.EventSystems;
 public class Response : MonoBehaviour
 {
     private Canvas canvas;
+    [SerializeField] private AudioSource clickSound;
+    private bool dragging = false;
 
     public void DragHandler(BaseEventData data)
     {
+        if (!dragging)
+        {
+            clickSound.Play();
+            dragging = true;
+        }
         PointerEventData pointerData = (PointerEventData)data;
         Vector2 position;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
@@ -22,6 +29,8 @@ public class Response : MonoBehaviour
 
     public void EndDragHandler(BaseEventData data)
     {
+        dragging = false;
+
         PointerEventData pointerData = (PointerEventData)data;
 
         Debug.Log(transform.position);

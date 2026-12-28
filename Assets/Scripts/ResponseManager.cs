@@ -17,8 +17,8 @@ public class ResponseManager : MonoBehaviour
     private Text responseText;
 
     private int xMax = 1680;
-    private int xMin = 772;
-    private int yMax = 714;
+    private int xMin = 300;
+    private int yMax = 1000;
     private int yMin = 60;
     
     List<string[]> requiredTexts = new List<string[]>

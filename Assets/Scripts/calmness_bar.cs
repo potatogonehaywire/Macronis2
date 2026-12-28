@@ -6,6 +6,7 @@ public class calmness_bar : MonoBehaviour
     [SerializeField] private GameObject panic1;
     [SerializeField] private GameObject panic2;
     [SerializeField] private GameObject failScreen;
+    [SerializeField] private AudioSource breathingAudio;
     private float calmLevel;
     private float maxCalmLevel = 50;
 
@@ -22,6 +23,8 @@ public class calmness_bar : MonoBehaviour
             if (calmLevel > 0){
                 calmLevel -= 3 * Time.deltaTime;
                 transform.localScale = new Vector3 (calmLevel/maxCalmLevel, 1, 1);
+
+                breathingAudio.GetComponent<AudioSource>().volume = Mathf.Clamp(1, 0, 1 - calmLevel * 0.5f /maxCalmLevel);
             }
 
             if (!SceneData.lowVision)
@@ -35,6 +38,8 @@ public class calmness_bar : MonoBehaviour
         }
         else
         {
+            breathingAudio.Stop();
+
             if (!SceneData.lowVision)
             {
                 panic1.GetComponent<RawImage>().color = new Color(0,0,0,0.6f);
@@ -54,6 +59,8 @@ public class calmness_bar : MonoBehaviour
 
     public void StartCalm(int phase)
     {
+        breathingAudio.Play();
+
         if (phase == 0){
             calmLevel = maxCalmLevel * 2 / 3;
         }
